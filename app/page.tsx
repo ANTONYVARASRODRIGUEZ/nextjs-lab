@@ -1,65 +1,183 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+
+export default function TareaPage() {
+
+  const productosData = [
+  {
+    id: 1,
+    nombre: "Laptop Gamer",
+    categoria: "Tecnologia",
+    precio: 3500,
+    imagen: "https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=800"
+  },
+  {
+    id: 2,
+    nombre: "Mouse RGB",
+    categoria: "Tecnologia",
+    precio: 120,
+    imagen: "https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    id: 3,
+    nombre: "Polo Oversize",
+    categoria: "Ropa",
+    precio: 80,
+    imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    id: 4,
+    nombre: "Zapatillas Urbanas",
+    categoria: "Ropa",
+    precio: 250,
+    imagen: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    id: 5,
+    nombre: "Smartphone",
+    categoria: "Tecnologia",
+    precio: 1800,
+    imagen: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    id: 6,
+    nombre: "Casaca Denim",
+    categoria: "Ropa",
+    precio: 150,
+    imagen: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop"
+  }
+];
+
+  const [categoria, setCategoria] = useState("Todos");
+
+  const [productos, setProductos] = useState(productosData);
+
+  useEffect(() => {
+
+    if (categoria === "Todos") {
+
+      setProductos(productosData);
+
+    } else {
+
+      const filtrados = productosData.filter(
+        (producto) => producto.categoria === categoria
+      );
+
+      setProductos(filtrados);
+    }
+
+  }, [categoria]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+
+    <main className="min-h-screen bg-gradient-to-r from-slate-900 to-slate-700 p-10">
+
+      <div className="max-w-6xl mx-auto">
+
+        <div className="text-center mb-10">
+
+          <h1 className="text-5xl font-bold text-white mb-3">
+            Tienda Virtual
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-gray-300 text-lg">
+            Lista de Productos con Filtro por Categoría (CSR)
           </p>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="flex justify-center gap-5 mb-10 flex-wrap">
+
+          <button
+            onClick={() => setCategoria("Todos")}
+            className={`px-6 py-3 rounded-xl font-semibold transition duration-300
+              ${categoria === "Todos"
+                ? "bg-white text-black scale-105"
+                : "bg-gray-800 text-white hover:bg-gray-700"
+              }`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Todos
+          </button>
+
+          <button
+            onClick={() => setCategoria("Tecnologia")}
+            className={`px-6 py-3 rounded-xl font-semibold transition duration-300
+              ${categoria === "Tecnologia"
+                ? "bg-blue-500 text-white scale-105"
+                : "bg-gray-800 text-white hover:bg-blue-600"
+              }`}
           >
-            Documentation
-          </a>
+            Tecnología
+          </button>
+
+          <button
+            onClick={() => setCategoria("Ropa")}
+            className={`px-6 py-3 rounded-xl font-semibold transition duration-300
+              ${categoria === "Ropa"
+                ? "bg-pink-500 text-white scale-105"
+                : "bg-gray-800 text-white hover:bg-pink-600"
+              }`}
+          >
+            Ropa
+          </button>
+
         </div>
-      </main>
-    </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          {
+            productos.map((producto) => (
+
+              <div
+                key={producto.id}
+                className="bg-white rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition duration-300"
+              >
+
+                <div className="bg-gray-100 flex justify-center p-6">
+
+                  <img
+  src={producto.imagen}
+  alt={producto.nombre}
+  className="w-full h-56 object-cover"
+/>
+
+                </div>
+
+                <div className="p-6">
+
+                  <h2 className="text-2xl font-bold text-gray-800 mb-2">
+                    {producto.nombre}
+                  </h2>
+
+                  <p className="text-gray-500 mb-3">
+                    Categoría: {producto.categoria}
+                  </p>
+
+                  <div className="flex justify-between items-center">
+
+                    <span className="text-2xl font-bold text-green-600">
+                      S/ {producto.precio}
+                    </span>
+
+                    <button className="bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+                      Comprar
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            ))
+          }
+
+        </div>
+
+      </div>
+
+    </main>
   );
 }
